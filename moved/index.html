@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ocean Life Atlas is now part of Fauna Atlas</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://fauna.bristleconelab.org/">
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0b1a14; color: #e8efe9; font: 17px/1.5 system-ui, sans-serif; }
+  main { max-width: 34rem; padding: 2rem; }
+  h1 { font-size: 1.6rem; line-height: 1.2; margin: 0 0 .6rem; }
+  a { color: #f6a77f; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Ocean Life Atlas is now part of Fauna Atlas</h1>
+  <p>Every animal recorded in the sea, on land and in the air, with tag tracks, sea migrations and depth, is on
+    <a id="go" href="https://fauna.bristleconelab.org/">fauna.bristleconelab.org</a>. Taking you there…</p>
+  <p>The ocean floor and how completely each part of the sea is known: <a href="https://seaflooratlas.org">Seafloor Atlas</a>.</p>
+</main>
+<script>
+// An old link #at=lat,lon keeps its place; #sp=<WoRMS AphiaID> becomes the same species in Fauna Atlas (GBIF key),
+// through the WoRMS name and GBIF's name match. Anything else goes to the Fauna Atlas front page.
+(async () => {
+  const F = 'https://fauna.bristleconelab.org/';
+  const p = new URLSearchParams(location.hash.slice(1));
+  const out = new URLSearchParams();
+  const at = p.get('at');
+  if (at && /^-?\d+(\.\d+)?,-?\d+(\.\d+)?$/.test(at)) out.set('at', at);
+  const sp = p.get('sp');
+  const done = () => location.replace(F + (out.toString() ? '#' + out.toString().replace(/%2C/g, ',') : ''));
+  const timer = setTimeout(done, 5000);
+  if (sp && /^\d+$/.test(sp)) {
+    try {
+      const w = await (await fetch('https://www.marinespecies.org/rest/AphiaRecordByAphiaID/' + sp)).json();
+      const g = await (await fetch('https://api.gbif.org/v1/species/match?kingdom=Animalia&name=' + encodeURIComponent(w.valid_name || w.scientificname))).json();
+      const key = g.acceptedUsageKey || g.speciesKey || g.usageKey;
+      if (key) out.set('sp', String(key));
+    } catch (e) { /* the front page will do */ }
+  }
+  clearTimeout(timer);
+  done();
+})();
+</script>
+</body>
+</html>

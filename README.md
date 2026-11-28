@@ -1,18 +1,20 @@
 <div align="center">
 
-<a href="https://oceanlife.bristleconelab.org">
+<a href="https://fauna.bristleconelab.org">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="public/brand/ocean-life-atlas-logo-dark.svg">
     <img src="public/brand/ocean-life-atlas-logo-light.svg" alt="Ocean Life Atlas" width="380">
   </picture>
 </a>
 
+> **Moved.** Ocean Life Atlas is now part of [**Fauna Atlas**](https://fauna.bristleconelab.org) (every animal, on
+> land and at sea, with tag tracks, sea migrations, depth and the quiz), and its ocean completeness map is a view of
+> [**Seafloor Atlas**](https://seaflooratlas.org). Old links redirect; this repository is archived.
+
 **Click anywhere in the ocean and see what lives there.**
 
 A 3D globe of sea life built on 260 million open records: photos and everyday names, how deep each animal lives,
 how it migrates, and where nobody has looked yet.
-
-[**oceanlife.bristleconelab.org**](https://oceanlife.bristleconelab.org)
 
 <a href="https://github.com/bristleconelab"><picture><source media="(prefers-color-scheme: dark)" srcset="public/brand/bristleconelab-mark-light.svg"><img src="public/brand/bristleconelab-mark-dark.svg" alt="" width="24" height="24" align="absmiddle"></picture></a>&nbsp; powered by [**bristlecone lab**](https://github.com/bristleconelab)
 
